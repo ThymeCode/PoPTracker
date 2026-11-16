@@ -111,40 +111,40 @@ id,itemId,itemName,amount
 110,LoreItem_46_LastDayAtWork,Last Day at Work Lore,1
 111,ClairVoyance,Clairvoyance,1
 112,QuestItem_ArchivesKey,Holy Scholarship Key,1
-118,FocusAntiAir,Shabaz' Spirit,1
-119,LoreItem_05_PrisonerCarvedStatue,Crudely Carved Statue Lore,1
-120,LoreItem_48_Missive_02,Missive 2 Lore,1
-121,SubMap_SAC_SAC_Part2,Sacred Archives Temple of Knowledge Map,1
-122,LoreItem_49_Missive_03,Missive 3 Lore,1
-123,LoreItem_64_01AlchemistDiary,Alchemist Diary Entry 1 Lore,1
-124,VisionSlots,Likely unneccessary but kept for now,2
-125,LoreItem_50_Missive_04,Missive 4 Lore,1
-126,QuestItem_DogTagLostWarrior_03,Insignia of Persepolis (3),1
-127,SubMap_CIT_LOW_Part2,Old Royal Road Map,1
-128,Skin_Default_Chroma1,Crimson Skin,1
-129,QuestItem_DogTagLostWarrior_04,Insignia of Persepolis (4),1
-130,LoreItem_39_SecondClayTablet,Message Written With Trembling Hand Lore,1
-131,Skin_Default_Chroma3,Radiant Skin,1
-132,StoneOfKnowledge_BowFireArrow,Blazing Kestrel Amulet,1
-133,StoneOfKnowledge_Flame,Holy Fire Amulet,1
-134,LoreItem_04_ArchiveScroll,Clay Cylinder Lore,1
-135,QuestItem_DogTagLostWarrior_05,Insignia of Persepolis (5),1
-136,FocusSuperWarrior,Soul of Gilgamesh,1
-137,LoreItem_25_AzdhahaTooth,Enormous Tooth of Azhdaha Lore,1
-138,WakWakHead_07_Kaya,Kaya Head,1
-139,LoreItem_75_LegendFromThePit,Legend From the Pit Lore,1
-140,QuestItem_MagicalArrow,Celestial Arrows (4),4
-141,DoubleJump,Gravity Wings,1
-142,LoreItem_36_ObjectFoundinAzhdahaLair,Object Found in Azhdaha's Lair Lore,1
-143,SubMap_END_PIT,Pit of Eternal Sands Map,1
-144,WakWakHead_06_Kaname,Kaname Head,1
-145,LoreItem_32_TheCombOfAPrincess,The Comb of a Princess Lore,1
-146,SubMap_VAL_RAG,Raging Sea Map,1
-147,LoreItem_51_LetterfromtheKingDariustoCaptainIrisKaloxilos,Letter From King Darius,1
-148,FocusMaelstrom,Bahamut's Rage,1
-149,DLC_TreasureMap_CIT_LOW_Part2_OldRoyalRoad,Old Royal Road Treasure Map,1
-150,DLC_TreasureMap_SAC_SAC_Part2_Temple,Sacred Archives Temple of Knowledge Treasure Map,1
-151,DLC_TreasureMap_HYR_SOM,Soma Tree Treasure Map,1
-152,DLC_TreasureMap_CIT_DEP_Part1,Depths Treaure Map,1
-153,DLC_TreasureMap_CIT_DEP_Part2_Catacombs,Depths Catacombs Treasure Map,1
-154,DLC_TreasureMap_VAL_SUN,Sunken Harbour Treasure Map,1
+113,FocusAntiAir,Shabaz' Spirit,1
+114,LoreItem_05_PrisonerCarvedStatue,Crudely Carved Statue Lore,1
+115,LoreItem_48_Missive_02,Missive 2 Lore,1
+116,SubMap_SAC_SAC_Part2,Sacred Archives Temple of Knowledge Map,1
+117,LoreItem_49_Missive_03,Missive 3 Lore,1
+118,LoreItem_64_01AlchemistDiary,Alchemist Diary Entry 1 Lore,1
+119,VisionSlots,Likely unneccessary but kept for now,2
+120,LoreItem_50_Missive_04,Missive 4 Lore,1
+121,QuestItem_DogTagLostWarrior_03,Insignia of Persepolis (3),1
+122,SubMap_CIT_LOW_Part2,Old Royal Road Map,1
+123,Skin_Default_Chroma1,Crimson Skin,1
+124,QuestItem_DogTagLostWarrior_04,Insignia of Persepolis (4),1
+125,LoreItem_39_SecondClayTablet,Message Written With Trembling Hand Lore,1
+126,Skin_Default_Chroma3,Radiant Skin,1
+127,StoneOfKnowledge_BowFireArrow,Blazing Kestrel Amulet,1
+128,StoneOfKnowledge_Flame,Holy Fire Amulet,1
+129,LoreItem_04_ArchiveScroll,Clay Cylinder Lore,1
+130,QuestItem_DogTagLostWarrior_05,Insignia of Persepolis (5),1
+131,FocusSuperWarrior,Soul of Gilgamesh,1
+132,LoreItem_25_AzdhahaTooth,Enormous Tooth of Azhdaha Lore,1
+133,WakWakHead_07_Kaya,Kaya Head,1
+134,LoreItem_75_LegendFromThePit,Legend From the Pit Lore,1
+135,QuestItem_MagicalArrow,Celestial Arrows (4),4
+136,DoubleJump,Gravity Wings,1
+137,LoreItem_36_ObjectFoundinAzhdahaLair,Object Found in Azhdaha's Lair Lore,1
+138,SubMap_END_PIT,Pit of Eternal Sands Map,1
+139,WakWakHead_06_Kaname,Kaname Head,1
+140,LoreItem_32_TheCombOfAPrincess,The Comb of a Princess Lore,1
+141,SubMap_VAL_RAG,Raging Sea Map,1
+142,LoreItem_51_LetterfromtheKingDariustoCaptainIrisKaloxilos,Letter From King Darius,1
+143,FocusMaelstrom,Bahamut's Rage,1
+144,DLC_TreasureMap_CIT_LOW_Part2_OldRoyalRoad,Old Royal Road Treasure Map,1
+145,DLC_TreasureMap_SAC_SAC_Part2_Temple,Sacred Archives Temple of Knowledge Treasure Map,1
+146,DLC_TreasureMap_HYR_SOM,Soma Tree Treasure Map,1
+147,DLC_TreasureMap_CIT_DEP_Part1,Depths Treaure Map,1
+148,DLC_TreasureMap_CIT_DEP_Part2_Catacombs,Depths Catacombs Treasure Map,1
+149,DLC_TreasureMap_VAL_SUN,Sunken Harbour Treasure Map,1
