@@ -445,31 +445,6 @@ namespace PoPTracker
                 }
             }
         }
-        //[HarmonyPatch]
-        public class FastTravelUnlock_Tracking_Patch
-        {
-            static IEnumerable<MethodBase> TargetMethods()
-            {
-                yield return AccessTools.Method(typeof(FastTravelManager), "UnlockFastTravel",
-                    new System.Type[] { typeof(FastTravelInstance) });
-                yield return AccessTools.Method(typeof(FastTravelManager), "UnlockFastTravel",
-                    new System.Type[] { typeof(PortalData) });
-            }
-
-            static void Postfix(MethodBase __originalMethod, object[] __args)
-            {
-                var argsStr = __args != null && __args.Length > 0
-                    ? string.Join(", ", __args.Select(a => a?.ToString() ?? "null"))
-                    : "(no args)";
-
-                TrackLog.Log($"FAST TRAVEL UNLOCKED via {__originalMethod.Name}({argsStr})");
-
-                if (__args != null && __args.Length > 0)
-                {
-                    Plugin.DumpProperties(__args[0], "UnlockFastTravel_arg");
-                }
-            }
-        }
 
         [HarmonyPatch(typeof(PlayerInventorySubComponent), "AddItem",
             new System.Type[] { typeof(EItemType), typeof(int), typeof(EItemAcquisitionMode) })]
@@ -530,24 +505,101 @@ namespace PoPTracker
                 return atIndex >= 0 ? key.Substring(0, atIndex) : key;
             }
         }
-        //[HarmonyPatch(typeof(ActionLogic_UnlockFastTravel), "ApplyUnlock")]
+        [HarmonyPatch(typeof(ActionLogic_UnlockFastTravel), "ApplyUnlock")]
         public class ApplyUnlockFastTravel_Patch
         {
             static void Postfix(ActionLogic_UnlockFastTravel __instance, bool _unlockValue)
             {
-                if (!_unlockValue) return;
-        
-                // m_config is inherited from QuestBase_ActionLogic. Need to confirm the
-                // exact accessor name/cast, but this is the config passed into the
-                // constructor, which should be an ActionConfig_UnlockFastTravel.
-                var config = __instance.TryCast<ActionConfig_UnlockFastTravel>(); // placeholder, see note below
-                var portalData = config?.m_portalData;
-        
-                TrackLog.Log($"FAST TRAVEL UNLOCKED: portalData={portalData}");
-                Plugin.DumpProperties(portalData, "PortalData");
+                TrackLog.Log($"ApplyUnlock fired: unlock={_unlockValue}");
+                Plugin.DumpProperties(__instance, "ActionLogic_UnlockFastTravel");
+            }
+        }
+        [HarmonyPatch]
+        public class FastTravelUnlock_Tracking_Patch
+        {
+            static IEnumerable<MethodBase> TargetMethods()
+            {
+                yield return AccessTools.Method(typeof(FastTravelManager), "UnlockFastTravel",
+                    new System.Type[] { typeof(FastTravelInstance) });
+                yield return AccessTools.Method(typeof(FastTravelManager), "UnlockFastTravel",
+                    new System.Type[] { typeof(PortalData) });
+            }
+
+            static void Postfix(MethodBase __originalMethod, object[] __args)
+            {
+                var argsStr = __args != null && __args.Length > 0
+                    ? string.Join(", ", __args.Select(a => a?.ToString() ?? "null"))
+                    : "(no args)";
+
+                TrackLog.Log($"FAST TRAVEL UNLOCKED via {__originalMethod.Name}({argsStr})");
+                TrackLog.Log($"UnlockFastTravel call stack:\n{new System.Diagnostics.StackTrace(true)}");
+                if (__args != null && __args.Length > 0)
+                {
+                    Plugin.DumpProperties(__args[0], "UnlockFastTravel_arg");
+                }
+            }
+        }
+        [HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "TriggerLogic_Internal")]
+        public class FastTravelElementTrigger_Patch
+        {
+            static void Postfix(InteractiveElementLogic_FastTravel __instance, ETriggerLogicType triggerType)
+            {
+                var key = LocationTracker.BuildKey(__instance.m_Owner);
+                TrackLog.Log($"FAST TRAVEL ELEMENT TRIGGERED ({triggerType}): {key}");
             }
         }
 
+        [HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "OnInteractiveElementActivationChanged")]
+        public class FastTravelElementActivation_Patch
+        {
+            static void Prefix() => TrackLog.Log($"FT state BEFORE activation: {FastTravelStateDiff_Patch.Snapshot()}");
+            static void Postfix(InteractiveElementLogic_FastTravel __instance, ActivationEventParameter _activationParams)
+            {
+                var key = LocationTracker.BuildKey(__instance.m_Owner);
+                TrackLog.Log($"FAST TRAVEL ELEMENT ACTIVATION CHANGED: {key}");
+                Plugin.DumpProperties(_activationParams, "ActivationEventParameter");
+                TrackLog.Log($"FT state AFTER activation: {FastTravelStateDiff_Patch.Snapshot()}");
+            }
+        }
+        [HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "TriggerLogic_Internal")]
+        public class FastTravelStateDiff_Patch
+        {
+            internal static string Snapshot()
+            {
+                try
+                {
+                    var mgr = UnityEngine.Object.FindObjectOfType<FastTravelManager>();
+                    if (mgr == null) return "manager not found";
+                    return $"unlocked={mgr.m_unlockedFastTravelInstances?.Count} all={mgr.m_allFastTravelInstances?.Count}";
+                }
+                catch (Exception e) { return $"snapshot failed: {e.Message}"; }
+            }
+            static void Prefix() => TrackLog.Log($"FT state BEFORE trigger: {Snapshot()}");
+            static void Postfix() => TrackLog.Log($"FT state AFTER trigger: {Snapshot()}");
+        }
+        [HarmonyPatch(typeof(PlayerComponent), nameof(PlayerComponent.OnAnimatorMoveProxy))]
+        public class FastTravelWatch_Patch
+        {
+            static float next;
+            static int last = -1;
+
+            static void Postfix(PlayerComponent __instance)
+            {
+                if (__instance.IsPlayerDoppleganger) return;
+                if (Time.unscaledTime < next) return;
+                next = Time.unscaledTime + 0.1f;
+                try
+                {
+                    var n = FastTravelManager.Instance?.m_unlockedFastTravelInstances?.Count ?? -1;
+                    if (n != last)
+                    {
+                        TrackLog.Log($"FT unlocked count changed: {last} -> {n}");
+                        last = n;
+                    }
+                }
+                catch { }
+            }
+        }
         // Unsure of what items this actually handles, but included for thoroughness.
         [HarmonyPatch]
         public class AddUniqueItem_Patch
@@ -632,6 +684,44 @@ namespace PoPTracker
                         TrackLog.Log($"PLAYER POS: ({p.x:F2}, {p.y:F2}, {p.z:F2})");
                         return;
                     }
+                    if (text == "ftunlock")
+                    {
+                        File.WriteAllText(path, "");
+                        var mgr = FastTravelManager.Instance;
+                        var all = mgr.m_allFastTravelInstances;
+                        for (int i = 0; i < all.Count; i++)
+                        {
+                            var inst = all[i];
+                            if (mgr.IsFastTravelUnlocked(inst)) continue;
+                            TrackLog.Log($"Debug unlocking fast travel #{i}");
+                            mgr.UnlockFastTravel(inst);
+                            TrackLog.Log($"FT state: {FastTravelStateDiff_Patch.Snapshot()}");
+                            break;
+                        }
+                        return;
+                    }
+                    if (text.StartsWith("ft"))
+                    {
+                        File.WriteAllText(path, "");
+                        var mgr = FastTravelManager.Instance;
+                        var all = mgr.m_allFastTravelInstances;
+                        var textParts = text.Split(' ');
+                        if (textParts[0] == "ftdump")
+                        {
+                            for (int i = 0; i < all.Count; i++)
+                            {
+                                var inst = all[i];
+                                TrackLog.Log($"FT #{i}: {inst.PortalData.name} pos={inst.FastTravelPosition} unlocked={mgr.IsFastTravelUnlocked(inst)}");
+                            }
+                        }
+                        else if (textParts[0] == "ftlock" && textParts.Length > 1 && int.TryParse(textParts[1], out var idx))
+                        {
+                            mgr.LockFastTravel(all[idx]);
+                            TrackLog.Log($"Debug locked FT #{idx}");
+                        }
+                        return;
+                    }
+                    
                     File.WriteAllText(path, "");   // clear first, so a failure can't repeat the grant every second
 
                     // "ItemName" or "ItemName amount"

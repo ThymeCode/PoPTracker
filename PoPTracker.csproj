@@ -47,6 +47,9 @@
       <HintPath>$(GameDir)\BepInEx\interop\UnityEngine.PhysicsModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Alkawa.Core">
+      <HintPath>$(GameDir)\BepInEx\interop\Alkawa.Core.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
   <Target Name="CopyToPlugins" AfterTargets="Build">
