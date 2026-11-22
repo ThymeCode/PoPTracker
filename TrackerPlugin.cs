@@ -505,7 +505,7 @@ namespace PoPTracker
                 return atIndex >= 0 ? key.Substring(0, atIndex) : key;
             }
         }
-        [HarmonyPatch(typeof(ActionLogic_UnlockFastTravel), "ApplyUnlock")]
+        //[HarmonyPatch(typeof(ActionLogic_UnlockFastTravel), "ApplyUnlock")]
         public class ApplyUnlockFastTravel_Patch
         {
             static void Postfix(ActionLogic_UnlockFastTravel __instance, bool _unlockValue)
@@ -514,7 +514,7 @@ namespace PoPTracker
                 Plugin.DumpProperties(__instance, "ActionLogic_UnlockFastTravel");
             }
         }
-        [HarmonyPatch]
+        //[HarmonyPatch]
         public class FastTravelUnlock_Tracking_Patch
         {
             static IEnumerable<MethodBase> TargetMethods()
@@ -539,7 +539,7 @@ namespace PoPTracker
                 }
             }
         }
-        [HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "TriggerLogic_Internal")]
+        //[HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "TriggerLogic_Internal")]
         public class FastTravelElementTrigger_Patch
         {
             static void Postfix(InteractiveElementLogic_FastTravel __instance, ETriggerLogicType triggerType)
@@ -549,7 +549,7 @@ namespace PoPTracker
             }
         }
 
-        [HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "OnInteractiveElementActivationChanged")]
+        //[HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "OnInteractiveElementActivationChanged")]
         public class FastTravelElementActivation_Patch
         {
             static void Prefix() => TrackLog.Log($"FT state BEFORE activation: {FastTravelStateDiff_Patch.Snapshot()}");
@@ -561,7 +561,7 @@ namespace PoPTracker
                 TrackLog.Log($"FT state AFTER activation: {FastTravelStateDiff_Patch.Snapshot()}");
             }
         }
-        [HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "TriggerLogic_Internal")]
+        //[HarmonyPatch(typeof(InteractiveElementLogic_FastTravel), "TriggerLogic_Internal")]
         public class FastTravelStateDiff_Patch
         {
             internal static string Snapshot()
@@ -577,7 +577,7 @@ namespace PoPTracker
             static void Prefix() => TrackLog.Log($"FT state BEFORE trigger: {Snapshot()}");
             static void Postfix() => TrackLog.Log($"FT state AFTER trigger: {Snapshot()}");
         }
-        [HarmonyPatch(typeof(PlayerComponent), nameof(PlayerComponent.OnAnimatorMoveProxy))]
+        //[HarmonyPatch(typeof(PlayerComponent), nameof(PlayerComponent.OnAnimatorMoveProxy))]
         public class FastTravelWatch_Patch
         {
             static float next;
