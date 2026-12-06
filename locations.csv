@@ -276,3 +276,11 @@ Id,Location,LocationName,itemId,Acquisition,Hash,Notes
 276,"NPC_ShopKeeper_Cartographer Young_Child Map Seller@(85.64, -10.94, 0.00)",Tower of Silence Fariba Map Purchase,SubMap_NEC_TOW,Shop,,
 277,"PFB_GPE_LoreItem_34_MemoryFragment@(50.00, 66.00, 0.00)",Tower of Silence Aura of Loss Pickup,LoreItem_34_MemoryFragment,Loot,,
 278,"PFB_GPE_LoreItem_12_Statuette_QueenAtossa@(66.00, 75.50, 0.00)",Tower of Silence Commoner and King Pickup,LoreItem_12_StatuetteOfQueenAtossa,Loot,,
+279,"TRIG_Collectible@(116.50, 61.50, 0.50)",Tower of Silence Sand Jar 2 (Through ice spikes near tomb entrance warp),QuestItem_FrescoElement,Loot,,
+280,"TRIG_Collectible@(104.25, -19.50, 0.50)",Tower of Silence Sand Jar 3 (Near the upper rolling rocks),QuestItem_FrescoElement,Loot,,
+281,"TRIG_Collectible@(104.25, -19.50, 0.50)",This may be the tower of silence gong (near the abover sand jar but not the same),Lantern,Ability,,
+282,"PFB_GPE_Token@(~-30.13, 33.64, 0.00)",Tower of Silence Xeres Coin 4 (near bottom left gong through spiked scarf maze),CollectorToken,Loot,,
+283,"PFB_GPE_Token@(~-30.13, 33.64, 0.00)",,Lantern,Ability,,
+284,"TRG_NEC_TOW_CIN_Outro_Darius@(20.00, 11.49, 0.00)",Tower of Silence Darius Key of Kings drop,QuestItem_KingsKey,Quest,,
+285,"GPE_HaomaFull@(20.00, 2.54, 1.25)",Tower of Silence Soma Flower Darius Drop (NEED TO REGET),HaomaFragment,Loot,,"LootManager spawn with no hash captured (revisit/reload case)"
+286,"PFB_GPE_LoreItem_56_TheFrozenTomb@(48.50, 24.00, 0.00)",Tower of Silence Post-Darius Frozen Tomb Pickup,LoreItem_56_TheFrozenTomb,Loot,,

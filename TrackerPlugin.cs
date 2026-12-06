@@ -684,6 +684,11 @@ namespace PoPTracker
                         TrackLog.Log($"PLAYER POS: ({p.x:F2}, {p.y:F2}, {p.z:F2})");
                         return;
                     }
+                    if (text == "qdump" || text.StartsWith("qs ") || text.StartsWith("qf ") || text.StartsWith("findgo ") || text.StartsWith("setgo ")){                        QuestWatch_Patch.Debug(text);
+                        File.WriteAllText(path, "");
+
+                        return;
+                    }
                     if (text == "ftunlock")
                     {
                         File.WriteAllText(path, "");
@@ -746,6 +751,216 @@ namespace PoPTracker
                     finally { Plugin.DebugGranting = false; }
                 }
                 catch (Exception e) { TrackLog.Log($"Debug grant failed: {e.Message}"); }
+            }
+        }
+
+        [HarmonyPatch(typeof(PlayerComponent), "OnAnimatorMoveProxy")]
+        public static class QuestWatch_Patch
+        {
+            static float _next;
+            static readonly Dictionary<string, string> _last = new Dictionary<string, string>();
+            static readonly string[] Watch = {
+                "959814af55fa48b4b962f7cff039f076",   // Father and Son
+                "e783336e559b96a4d9f41085380ae567",   // Darius door hotfix
+                "5f56c3a2193d9754ead59a4abefdb824",   // Darius door opening mgmt
+                "93980f6721474124e99ede45f49a9e1c" }; // Crossroads of Time
+    
+            static void Postfix()
+            {
+                if (UnityEngine.Time.unscaledTime < _next) return;
+                _next = UnityEngine.Time.unscaledTime + 1f;
+                try
+                {
+                    var mgr = QuestManager.Instance;
+                    if (mgr == null) return;
+                    foreach (var guid in Watch)
+                    {
+                        var q = mgr.GetQuestFromQuestGraphGUID(guid);
+                        if (q != null) Scan(guid, q);
+                    }
+                }
+                catch (System.Exception e) { TrackLog.Log("QuestWatch error: " + e.Message); }
+            }
+    
+            static void Scan(string guid, QuestBase q)
+            {
+                var visited = new HashSet<int>();
+                var stack = new Stack<QuestElement_Base>();
+                stack.Push(q);
+                var content = q.GetQuestContent();
+                if (content != null) stack.Push(content);
+    
+                int guard = 0;
+                while (stack.Count > 0 && guard++ < 200)
+                {
+                    var e = stack.Pop();
+                    if (e == null || !visited.Add(e.m_saveID)) continue;
+                    string key = guid.Substring(0, 8) + "#" + e.m_saveID;
+                    string st = e.State.ToString();
+                    string name = (e.Name ?? "").Trim();
+                    if (!_last.TryGetValue(key, out var old))
+                    {
+                        _last[key] = st;
+                        TrackLog.Log($"QW {key} '{name}' (seen) {st}");
+                    }
+                    else if (old != st)
+                    {
+                        _last[key] = st;
+                        TrackLog.Log($"QW {key} '{name}' {old} -> {st}");
+                    }
+                    Push(stack, e.GetOnFinishedQuestElementList());
+                    Push(stack, e.GetOnChangedQuestElementList());
+                    Push(stack, e.GetSubElementWithConditionActivated());
+                }
+            }
+    
+            static void Push(Stack<QuestElement_Base> s, Il2CppSystem.Collections.Generic.List<QuestElement_Base> l)
+            {
+                if (l == null) return;
+                for (int i = 0; i < l.Count; i++) s.Push(l[i]);
+            }
+            const string FatherAndSon = "959814af55fa48b4b962f7cff039f076";
+            static string TypeName(Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase o)
+            {
+                var cls = Il2CppInterop.Runtime.IL2CPP.il2cpp_object_get_class(o.Pointer);
+                return System.Runtime.InteropServices.Marshal.PtrToStringAnsi(Il2CppInterop.Runtime.IL2CPP.il2cpp_class_get_name(cls));
+            }
+            
+            static string Ids(Il2CppSystem.Collections.Generic.List<QuestElement_Base> l)
+            {
+                if (l == null) return "";
+                var s = new List<string>();
+                for (int i = 0; i < l.Count; i++) s.Add(l[i].m_saveID.ToString());
+                return string.Join(",", s);
+            }
+            static string Actions(QuestElement_Base e)
+            {
+                var sb = new System.Text.StringBuilder();
+                var states = e.GetInternalStates();
+                if (states == null) return "";
+                for (int i = 0; i < states.Length; i++)
+                {
+                    var st = states[i];
+                    if (st == null) continue;
+                    AppendActions(sb, "enter" + i, st.GetOnEnterActions());
+                    AppendActions(sb, "exit" + i, st.GetOnExitActions());
+                }
+                return sb.ToString();
+            }
+
+            static void AppendActions(System.Text.StringBuilder sb, string tag, Il2CppSystem.Collections.Generic.List<QuestElementAction_Base> l)
+            {
+                if (l == null) return;
+                for (int i = 0; i < l.Count; i++)
+                {
+                    var a = l[i];
+                    if (a == null) continue;
+                    sb.Append(tag).Append(':').Append(TypeName(a));
+                    var qa = a.TryCast<QuestElementAction>();
+                    var logic = qa?.GetLogic();
+                    if (logic != null)
+                    {
+                        sb.Append('/').Append(TypeName(logic));
+                        var g = logic.TryCast<QuestElementActionWithGuid>();
+                        if (g != null) sb.Append(" guid=").Append(g.GetGuid().ToString());
+                        var ag = logic.TryCast<QuestElementActionWithAlkawaGuid>();
+                        if (ag != null) sb.Append(" aguid=").Append(ag.GetGuid().ToString());
+                        if (g != null)
+                        {
+                            var go = g.GetGameObjectWithGuid();
+                            sb.Append(" obj=").Append(go == null ? "NULL" : go.name + "@" + go.scene.name);
+                        }
+                        var sa = logic.TryCast<ActionLogic_SetActivationState>();
+                        if (sa != null) sb.Append(" newState=").Append(sa.m_newActivationState.ToString());
+                    }
+                    sb.Append(" | ");
+                }
+            }
+            static Dictionary<int, QuestElement_Base> Collect(QuestBase q)
+            {
+                var map = new Dictionary<int, QuestElement_Base>();
+                var stack = new Stack<QuestElement_Base>();
+                stack.Push(q);
+                var content = q.GetQuestContent();
+                if (content != null) stack.Push(content);
+                Push(stack, q.m_questElementToUpdateList);
+                Push(stack, q.GetElementsToUpdate());
+                int guard = 0;
+                while (stack.Count > 0 && guard++ < 500)
+                {
+                    var e = stack.Pop();
+                    if (e == null || map.ContainsKey(e.m_saveID)) continue;
+                    map[e.m_saveID] = e;
+                    Push(stack, e.GetOnFinishedQuestElementList());
+                    Push(stack, e.GetOnChangedQuestElementList());
+                    Push(stack, e.GetSubElementWithConditionActivated());
+
+                }
+                return map;
+            }
+
+            // "qdump"  or  "qs <saveId> <Started|Ended|Unavailable>"
+            public static void Debug(string text)
+            {
+                var q = QuestManager.Instance?.GetQuestFromQuestGraphGUID(FatherAndSon);
+                if (q == null) { TrackLog.Log("QDEBUG: Father and Son quest not found"); return; }
+                var map = Collect(q);
+                var parts = text.Split(' ');
+                if (parts[0] == "findgo" && parts.Length > 1)
+                {
+                    foreach (var go in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.GameObject>())
+                    {
+                        if (go == null || go.name == null || !go.scene.IsValid()) continue;
+                        if (go.name.IndexOf(parts[1], System.StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        var path = new System.Text.StringBuilder();
+                        for (var t = go.transform.parent; t != null; t = t.parent)
+                            path.Append(t.name).Append(t.gameObject.activeSelf ? "(on)" : "(OFF)").Append(" < ");
+                        var comps = new System.Collections.Generic.List<string>();
+                        foreach (var c in go.GetComponents<UnityEngine.Component>())
+                            if (c != null) comps.Add(TypeName(c));
+                        TrackLog.Log($"GO '{go.name}' scene={go.scene.name} self={go.activeSelf} hier={go.activeInHierarchy} pos={go.transform.position} parents=[{path}] comps=[{string.Join(",", comps)}]");                    }
+                    return;
+                }
+                if (parts[0] == "setgo" && parts.Length > 2)
+                {
+                    bool on = parts[2] == "1";
+                    foreach (var go in UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.GameObject>())
+                    {
+                        if (go == null || go.name == null || !go.scene.IsValid()) continue;
+                        if (go.name.IndexOf(parts[1], System.StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        go.SetActive(on);
+                        TrackLog.Log($"SETGO '{go.name}' scene={go.scene.name} -> {on}");
+                    }
+                    return;
+                }
+                if (parts[0] == "qdump")
+                {
+                    foreach (var kv in map)
+                    {
+                        var e = kv.Value;
+                        TrackLog.Log($"QDUMP #{kv.Key} [{TypeName(e)}] '{(e.Name ?? "").Trim()}' {e.State} wait={e.WaitForCondition()} fin=[{Ids(e.GetOnFinishedQuestElementList())}] chg=[{Ids(e.GetOnChangedQuestElementList())}] sub=[{Ids(e.GetSubElementWithConditionActivated())}]");
+                        if (kv.Key == 18 || kv.Key == 23 || kv.Key == 25 || kv.Key == 26)
+                        {
+                            try { TrackLog.Log($"ACT #{kv.Key} {Actions(e)}"); }
+                            catch (System.Exception ex) { TrackLog.Log($"ACT #{kv.Key} failed: {ex.Message}"); }
+                        }                    
+                    }
+                    return;
+                }
+                if (parts[0] == "qf")
+                {
+                    int fid = int.Parse(parts[1]);
+                    if (!map.TryGetValue(fid, out var fe)) { TrackLog.Log($"QDEBUG: #{fid} not reachable"); return; }
+                    TrackLog.Log($"QDEBUG: force-ending #{fid} '{(fe.Name ?? "").Trim()}' (was {fe.State})");
+                    fe.ForceEndOfCurrentState();
+                    return;
+                }
+                int id = int.Parse(parts[1]);
+                var state = (EQuestElementState)System.Enum.Parse(typeof(EQuestElementState), parts[2]);
+                if (!map.TryGetValue(id, out var el)) { TrackLog.Log($"QDEBUG: #{id} not reachable (have {map.Count} elements)"); return; }
+                TrackLog.Log($"QDEBUG: #{id} '{(el.Name ?? "").Trim()}' {el.State} -> asking {state}");
+                el.AskToChangeState(state);
+                TrackLog.Log($"QDEBUG: #{id} now {el.State}");
             }
         }
 

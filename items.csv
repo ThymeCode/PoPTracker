@@ -176,3 +176,5 @@ id,itemId,itemName,amount
 175,SubMap_NEC_TOW,Tower of Silence Map,1
 176,LoreItem_34_MemoryFragment,Memory Fragment - Aura of Loss Lore,1
 177,LoreItem_12_StatuetteOfQueenAtossa,The Commoner and The King Lore,1
+178,QuestItem_KingsKey,Key of Kings,1
+179,LoreItem_56_TheFrozenTomb,The Frozen Tomb Lore,1
