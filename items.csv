@@ -190,3 +190,14 @@ id,itemId,itemName,amount
 189,QuestItem_DogTagLostWarrior_07,Lost Warrior Insignia (7),1
 190,StoneOfKnowledge_TeleportRay,Divine Spear Amulet,1
 191,Skin_Default_Chroma5,Lilac Skin,1
+192,QuestItem_DogTagLostWarrior_Ardashir,Lost Warrior Insignia (Aradashir),1
+193,DLC_LoreItemsMap,Lore Map,1
+194,DLC_TreasureMap_END_PIT,Pit of Eternal Sands Treasure Map,1
+195,DLC_TreasureMap_NEC_TOW,Tower of Silence Treasure Map,1
+196,DLC_TreasureMap_VAL_RAG,Raging Seas Treasure Map,1
+197,FocusSuperChargeAttack,Vayu's Wave,1
+198,LoreItem_71_ThePathOfTheHero,Path of the Hero Lore,1
+199,GearUpgrade_PotionCount_PackChest,Progressive Healing Potion,1
+200,GearUpgrade_PotionCount_PackShop2,Progressive Haling Potion,1
+201,GearUpgrade_PotionCount_PackShop3,Progressive Healing Potion,1
+202,GearUpgrade_PotionHealingEffect_PackShop3,Progressive Healing Potion Power,1
