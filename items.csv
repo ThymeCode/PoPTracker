@@ -201,3 +201,4 @@ id,itemId,itemName,amount
 200,GearUpgrade_PotionCount_PackShop2,Progressive Haling Potion,1
 201,GearUpgrade_PotionCount_PackShop3,Progressive Healing Potion,1
 202,GearUpgrade_PotionHealingEffect_PackShop3,Progressive Healing Potion Power,1
+203,LoreItem_62_TheThirdSon,The Third Son Lore,1

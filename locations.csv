@@ -326,9 +326,12 @@ Id,Location,LocationName,itemId,Acquisition,Hash,Notes
 325,"NPC_ShopKeeper_Collector Variant@(0.50, -1.39, 1.00)",Depths Eye of Destiny Purchase,StoneOfKnowledge_DarkEye,Shop,,
 326,"FPB_GPE_DamascusOre_FromChest(Clone)@(-172.00, 69.53, 0.25)",Tower of Silence Damascus Ore Chest (Mimic) (May need to re-collect due to crash right before picking up),DamascusOre,Loot,,"LootManager spawn with no hash captured (revisit/reload case)"
 327,"TRG_NEC_TOW_Moon_Gatherer_Help@(-40.00, -15.03, 0.00)",Tower of Silence Moon Gatherer Gift,GearUpgrade_PotionCount_PackChest,Loot,,
-328,"TRG_NEC_TOW_Moon_Gatherer@(-40.74, -10.40, 0.00)",,GearUpgrade_PotionCount_PackChest,Loot,,
+328,"TRG_NEC_TOW_Moon_Gatherer@(-40.74, -10.40, 0.00)",Same as above,GearUpgrade_PotionCount_PackChest,Loot,,
 329,"NPC_ShopKeeper_Cartographer Old_Lady Variant@(161.72, 37.50, 2.00)",Magi Shop Additional Healing Potion 1,GearUpgrade_PotionCount_PackShop1,Shop,,
 330,"NPC_ShopKeeper_Cartographer Old_Lady Variant@(161.72, 37.50, 2.00)",Magi Shop Additional Healing Potion 2,GearUpgrade_PotionCount_PackShop2,Shop,,
 331,"NPC_ShopKeeper_Cartographer Old_Lady Variant@(161.72, 37.50, 2.00)",Magi Shop Additional Healing Potion 3,GearUpgrade_PotionCount_PackShop3,Shop,,
 332,"NPC_ShopKeeper_Cartographer Old_Lady Variant@(161.72, 37.50, 2.00)",Magi Shop Potion Efficiency 3,GearUpgrade_PotionHealingEffect_PackShop2,Shop,,
 333,"NPC_ShopKeeper_Cartographer Old_Lady Variant@(161.72, 37.50, 2.00)",REDO SHOPS,GearUpgrade_PotionHealingEffect_PackShop3,Shop,,
+334,"NPC_QuestGiver_DepthKeeper_Variant_Quest@(73.50, 7.50, 3.25)",Upper City Impossible Climb Quest Damascus Ore Reward,DamascusOre,Quest,,
+335,"NPC_QuestGiver_DepthKeeper_Variant_Quest@(73.50, 7.50, 3.25)",Upper City Impossible Climb Quest Lore Reward,LoreItem_62_TheThirdSon,Quest,,
+336,"GPE_HaomaFragment_ToInstanciate@(17.09, 34.47, -1.00)",Raging Sea Freestanding Soma Petal (Fall from the hidden village),HaomaFragment,Loot,,
